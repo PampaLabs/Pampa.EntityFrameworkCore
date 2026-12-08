@@ -8,6 +8,9 @@ internal class SchemaOptionsExtensionInfo : DbContextOptionsExtensionInfo
 
     public override string LogFragment => nameof(SchemaOptionsExtension);
 
+    private new SchemaOptionsExtension Extension
+        => (SchemaOptionsExtension)base.Extension;
+
     public SchemaOptionsExtensionInfo(SchemaOptionsExtension extension) : base(extension)
     {
     }
@@ -18,5 +21,13 @@ internal class SchemaOptionsExtensionInfo : DbContextOptionsExtensionInfo
     {
     }
 
-    public override bool ShouldUseSameServiceProvider(DbContextOptionsExtensionInfo other) => false;
+    public override bool ShouldUseSameServiceProvider(DbContextOptionsExtensionInfo other)
+    {
+        if (other is SchemaOptionsExtensionInfo schemaOther)
+        {
+            return Extension.SchemaContext == schemaOther.Extension.SchemaContext;
+        }
+
+        return false;
+    }
 }

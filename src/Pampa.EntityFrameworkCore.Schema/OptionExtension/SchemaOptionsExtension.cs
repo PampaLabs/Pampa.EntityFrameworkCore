@@ -5,19 +5,19 @@ namespace Microsoft.EntityFrameworkCore;
 
 internal class SchemaOptionsExtension : IDbContextOptionsExtension
 {
-    private readonly ISchemaContext _schemaContext;
+    public ISchemaContext SchemaContext { get; }
 
     public DbContextOptionsExtensionInfo Info { get; }
 
     public SchemaOptionsExtension(ISchemaContext schemaContext)
     {
-        _schemaContext = schemaContext;
+        SchemaContext = schemaContext;
         Info = new SchemaOptionsExtensionInfo(this);
     }
 
     public void ApplyServices(IServiceCollection services)
     {
-        services.AddSingleton(_schemaContext);
+        services.AddSingleton(SchemaContext);
     }
 
     public void Validate(IDbContextOptions options)
