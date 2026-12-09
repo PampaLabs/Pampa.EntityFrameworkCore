@@ -25,7 +25,7 @@ internal class SchemaOptionsExtensionInfo : DbContextOptionsExtensionInfo
     {
         if (other is SchemaOptionsExtensionInfo schemaOther)
         {
-            return Extension.SchemaContext == schemaOther.Extension.SchemaContext;
+            return Extension.SchemaContext.Schema == schemaOther.Extension.SchemaContext.Schema;
         }
 
         return false;
